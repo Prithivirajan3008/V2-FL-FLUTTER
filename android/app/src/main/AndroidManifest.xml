@@ -37,7 +37,7 @@
 
     <application
         android:label="Family Locator"
-        android:icon="@mipmap/ic_launcher"
+        android:icon="@drawable/ic_launcher"
         android:requestLegacyExternalStorage="true">
 
         <activity

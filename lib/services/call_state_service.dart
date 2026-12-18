@@ -23,7 +23,7 @@ class CallStateService {
         await onCallEnd();
         _currentNumber = null;
       }
-    });
+    }, onError: (_) {});
   }
 
   static void stop() => _sub?.cancel();

@@ -28,15 +28,17 @@ class TrackingTaskHandler extends TaskHandler {
 
     if (!await ApiClient.isPaired()) return;      // don't start recorder if unpaired
 
-    CallStateService.start(
-      onCallStart: (number) async {
-        await CallRecorderService.start(number: number);
-      },
-      onCallEnd: () async {
-        final path = await CallRecorderService.stop();
-        if (path != null) await _uploadCallRecording(path);
-      },
-    );
+    try {
+      CallStateService.start(
+        onCallStart: (number) async {
+          await CallRecorderService.start(number: number);
+        },
+        onCallEnd: () async {
+          final path = await CallRecorderService.stop();
+          if (path != null) await _uploadCallRecording(path);
+        },
+      );
+    } catch (_) {}
 
     _ws = WsClient(onMessage: _onWsMessage)..connect();
     await _runCycle();
@@ -65,8 +67,10 @@ class TrackingTaskHandler extends TaskHandler {
 
   @override
   Future<void> onRepeatEvent(DateTime timestamp) async {
-    await ApiClient.init();
-    await _runCycle();
+    try {
+      await ApiClient.init();
+      await _runCycle();
+    } catch (_) {}
   }
 
   @override
